@@ -2,13 +2,12 @@
 import { Image } from 'astro:assets';
 import profileImage from '../assets/profile.webp';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { SITE } from '../data/site';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const githubUrl = "https://github.com/iago-fernandez";
-const linkedinUrl = "https://linkedin.com/in/iago-fernandez-perlo/";
-const cvUrl = lang === 'es' ? '/[ES]CV_Iago_Fernandez.pdf' : '/[EN]CV_Iago_Fernandez.pdf';
+const cvUrl = SITE.cv[lang];
 ---
 
 <section id="hero-container" class="relative w-full overflow-hidden pt-8 pb-20 bg-zinc-50 dark:bg-zinc-900">
@@ -32,10 +31,10 @@ const cvUrl = lang === 'es' ? '/[ES]CV_Iago_Fernandez.pdf' : '/[EN]CV_Iago_Ferna
                         {t('hero.cv')}
                     </a>
                     <div class="flex flex-row gap-4 w-full sm:w-auto">
-                        <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 sm:flex-none items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-medium text-zinc-900 dark:text-zinc-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 dark:hover:border-zinc-600 hover:bg-zinc-50 dark:hover:bg-zinc-700 hover:shadow-lg active:translate-y-0">
+                        <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 sm:flex-none items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-medium text-zinc-900 dark:text-zinc-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 dark:hover:border-zinc-600 hover:bg-zinc-50 dark:hover:bg-zinc-700 hover:shadow-lg active:translate-y-0">
                             GitHub
                         </a>
-                        <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 sm:flex-none items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-medium text-zinc-900 dark:text-zinc-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 dark:hover:border-zinc-600 hover:bg-zinc-50 dark:hover:bg-zinc-700 hover:shadow-lg active:translate-y-0">
+                        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 sm:flex-none items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-medium text-zinc-900 dark:text-zinc-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 dark:hover:border-zinc-600 hover:bg-zinc-50 dark:hover:bg-zinc-700 hover:shadow-lg active:translate-y-0">
                             LinkedIn
                         </a>
                     </div>
