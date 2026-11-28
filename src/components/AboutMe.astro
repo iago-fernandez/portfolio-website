@@ -9,29 +9,33 @@ const education = [
     {
         institution: 'Universidade de Santiago de Compostela',
         degree: t('about.edu.degree1'),
-        years: '2020 - 2027'
+        years: 'Sep 2020 - Jun 2027'
     },
     {
         institution: 'University of Lodz',
         degree: t('about.edu.degree2'),
-        years: '2025 - 2026'
+        years: 'Oct 2025 - Jun 2026'
     }
+];
+
+const spokenLanguages = [
+    { name: t('about.lang.es'), level: t('about.lang.native') },
+    { name: t('about.lang.gl'), level: t('about.lang.native') },
+    { name: t('about.lang.en'), level: t('about.lang.c1') }
 ];
 
 const coreLanguages: TechItem[] = [
     { name: 'C', icon: '/icons/c.svg' },
     { name: 'C++', icon: '/icons/cplusplus.svg' },
     { name: 'Rust', icon: '/icons/rust.svg' },
+    { name: 'Python', icon: '/icons/python.svg' },
     { name: 'Assembly', icon: '/icons/assembly.svg' },
     { name: 'Fortran', icon: '/icons/fortran.svg' },
-    { name: 'Python', icon: '/icons/python.svg' },
     { name: 'MATLAB', icon: '/icons/matlab.svg' },
     { name: 'R', icon: '/icons/r.svg' },
-    { name: 'Maple', icon: '/icons/maple.svg' },
     { name: 'AMPL', icon: '/icons/ampl.svg' },
     { name: 'SQL', icon: '/icons/sql.svg' },
-    { name: 'Java', icon: '/icons/java.svg' },
-    { name: 'C#', icon: '/icons/csharp.svg' }
+    { name: 'Java', icon: '/icons/java.svg' }
 ];
 
 const infrastructure: TechItem[] = [
@@ -46,26 +50,18 @@ const infrastructure: TechItem[] = [
     { name: 'GitLab', icon: '/icons/gitlab.svg' },
     { name: 'Actions', icon: '/icons/githubactions.svg' },
     { name: 'PostgreSQL', icon: '/icons/postgresql.svg' },
-    { name: 'MySQL', icon: '/icons/mysql.svg' },
-    { name: 'Nginx', icon: '/icons/nginx.svg' },
-    { name: 'Apache', icon: '/icons/apache.svg' }
+    { name: 'Nginx', icon: '/icons/nginx.svg' }
 ];
 
 const additionalTech: TechItem[] = [
     { name: 'NumPy', icon: '/icons/numpy.svg' },
     { name: 'Pandas', icon: '/icons/pandas.svg' },
     { name: 'OpenGL', icon: '/icons/opengl.svg' },
-    { name: 'Unity', icon: '/icons/unity.svg' },
-    { name: 'Godot', icon: '/icons/godot.svg' },
     { name: 'LaTeX', icon: '/icons/latex.svg' },
-    { name: 'Figma', icon: '/icons/figma.svg' },
     { name: 'TypeScript', icon: '/icons/typescript.svg' },
     { name: 'JavaScript', icon: '/icons/javascript.svg' },
     { name: 'Astro', icon: '/icons/astro.svg' },
-    { name: 'Next.js', icon: '/icons/nextjs.svg' },
-    { name: 'Tailwind', icon: '/icons/tailwindcss.svg' },
-    { name: 'HTML5', icon: '/icons/html5.svg' },
-    { name: 'CSS3', icon: '/icons/css3.svg' }
+    { name: 'Tailwind', icon: '/icons/tailwindcss.svg' }
 ];
 ---
 
@@ -84,16 +80,32 @@ const additionalTech: TechItem[] = [
             <p>{t('about.bg.p5')}</p>
         </div>
 
-        <div class="space-y-6">
-            <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-200 transition-colors duration-300">{t('about.academic.title')}</h2>
-            <div class="space-y-6">
-                {education.map((edu) => (
-                    <div class="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-5 shadow-sm transition-all hover:shadow-md dark:hover:shadow-blue-900/10">
-                        <p class="text-sm font-bold text-zinc-900 dark:text-zinc-100 transition-colors duration-300">{edu.institution}</p>
-                        <p class="mt-1 text-sm font-medium text-blue-600 dark:text-blue-400 transition-colors duration-300">{edu.degree}</p>
-                        <p class="mt-2 text-xs font-semibold text-zinc-500 dark:text-zinc-500 transition-colors duration-300">{edu.years}</p>
-                    </div>
-                ))}
+        <div class="space-y-8">
+            <div class="space-y-4">
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-200 transition-colors duration-300">{t('about.academic.title')}</h2>
+                <div class="space-y-4">
+                    {education.map((edu) => (
+                        <div class="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-5 shadow-sm transition-all hover:shadow-md dark:hover:shadow-blue-900/10">
+                            <p class="text-sm font-bold text-zinc-900 dark:text-zinc-100 transition-colors duration-300">{edu.institution}</p>
+                            <p class="mt-1 text-sm font-medium text-blue-600 dark:text-blue-400 transition-colors duration-300">{edu.degree}</p>
+                            <p class="mt-2 text-xs font-semibold text-zinc-500 dark:text-zinc-500 transition-colors duration-300">{edu.years}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-200 transition-colors duration-300">{t('about.languages.title')}</h2>
+                <div class="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-5 shadow-sm transition-all hover:shadow-md dark:hover:shadow-blue-900/10">
+                    <ul class="space-y-3">
+                        {spokenLanguages.map((item) => (
+                            <li class="flex items-baseline justify-between gap-4 text-sm">
+                                <span class="font-bold text-zinc-900 dark:text-zinc-100 transition-colors duration-300">{item.name}</span>
+                                <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400 text-right transition-colors duration-300">{item.level}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
@@ -102,7 +114,7 @@ const additionalTech: TechItem[] = [
         title={t('about.core.title')}
         description={t('about.core.desc')}
         items={coreLanguages}
-        durationMs={65000}
+        durationMs={60000}
         direction="left"
         topSpacingClass="mt-16"
     />
@@ -111,7 +123,7 @@ const additionalTech: TechItem[] = [
         title={t('about.sys.title')}
         description={t('about.sys.desc')}
         items={infrastructure}
-        durationMs={70000}
+        durationMs={65000}
         direction="right"
     />
 
@@ -119,7 +131,7 @@ const additionalTech: TechItem[] = [
         title={t('about.vers.title')}
         description={t('about.vers.desc')}
         items={additionalTech}
-        durationMs={70000}
+        durationMs={50000}
         direction="left"
     />
 </section>
