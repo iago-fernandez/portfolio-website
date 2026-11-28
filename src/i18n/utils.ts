@@ -1,7 +1,15 @@
 import { ui, defaultLang } from './ui';
 
+export function normalizePath(pathname: string): string {
+  const cleaned = pathname
+    .replace(/\/index\.html$/, '/')
+    .replace(/\.html$/, '')
+    .replace(/\/$/, '');
+  return cleaned || '/';
+}
+
 export function getLangFromUrl(url: URL) {
-  const [, lang] = url.pathname.split('/');
+  const [, lang] = normalizePath(url.pathname).split('/');
   if (lang in ui) return lang as keyof typeof ui;
   return defaultLang;
 }

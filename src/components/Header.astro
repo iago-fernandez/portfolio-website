@@ -1,9 +1,9 @@
 ---
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, normalizePath, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const currentPath = Astro.url.pathname;
+const currentPath = normalizePath(Astro.url.pathname);
 
 const prefix = lang === 'en' ? '' : `/${lang}`;
 
@@ -14,18 +14,13 @@ const navLinks = [
     { name: t('nav.contact'), url: `${prefix}/contact` }
 ];
 
-const isActive = (url: string) => {
-    const path = currentPath.replace(/\/$/, '');
-    const target = url.replace(/\/$/, '');
-    return path === target || (path === '' && target === '');
-};
+const isActive = (url: string) => currentPath === normalizePath(url);
 
 const getLocalizedPath = (targetLang: string) => {
-    const cleanPath = currentPath.replace(/\/$/, '') || '/';
-    if (targetLang === lang) return cleanPath;
-    if (targetLang === 'es') return cleanPath === '/' ? '/es' : `/es${cleanPath}`;
-    if (targetLang === 'en') return cleanPath.replace(/^\/es(?=\/|$)/, '') || '/';
-    return cleanPath;
+    if (targetLang === lang) return currentPath;
+    if (targetLang === 'es') return currentPath === '/' ? '/es' : `/es${currentPath}`;
+    if (targetLang === 'en') return currentPath.replace(/^\/es(?=\/|$)/, '') || '/';
+    return currentPath;
 };
 ---
 
@@ -64,7 +59,7 @@ const getLocalizedPath = (targetLang: string) => {
                     </svg>
                 </button>
 
-                <button id="mobile-menu-toggle" type="button" class="sm:hidden rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 transition-colors outline-none cursor-pointer" aria-label="Open main menu">
+                <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" class="sm:hidden rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 transition-colors outline-none cursor-pointer" aria-label="Open main menu">
                     <svg id="menu-open-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
@@ -136,9 +131,10 @@ const getLocalizedPath = (targetLang: string) => {
         mobileMenuBtn.dataset.initialized = 'true';
 
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            menuOpenIcon.classList.toggle('hidden');
-            menuCloseIcon.classList.toggle('hidden');
+            const isNowHidden = mobileMenu.classList.toggle('hidden');
+            menuOpenIcon.classList.toggle('hidden', !isNowHidden);
+            menuCloseIcon.classList.toggle('hidden', isNowHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isNowHidden));
         });
     };
 

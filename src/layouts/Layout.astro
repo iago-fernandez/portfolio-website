@@ -3,7 +3,8 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getLangFromUrl } from '../i18n/utils';
+import { getLangFromUrl, normalizePath } from '../i18n/utils';
+import { SITE } from '../data/site';
 
 interface Props {
     title: string;
@@ -12,12 +13,13 @@ interface Props {
 }
 
 const { title, description, image = '/og-image.png' } = Astro.props;
-const siteUrl = Astro.site ?? new URL('https://iagofernandez.dev');
-const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const siteUrl = Astro.site ?? new URL(SITE.url);
+const cleanPath = normalizePath(Astro.url.pathname);
+const canonicalURL = new URL(cleanPath, siteUrl);
 const ogImageURL = new URL(image, siteUrl);
 const lang = getLangFromUrl(Astro.url);
 
-const enPath = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '') || '/';
+const enPath = cleanPath.replace(/^\/es(?=\/|$)/, '') || '/';
 const esPath = enPath === '/' ? '/es' : `/es${enPath}`;
 const enURL = new URL(enPath, siteUrl);
 const esURL = new URL(esPath, siteUrl);
