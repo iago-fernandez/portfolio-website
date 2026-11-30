@@ -7,22 +7,43 @@ const t = useTranslations(lang);
 interface ExperienceData {
     title: string;
     company: string;
+    location: string;
     companyUrl?: string;
     period: string;
     description: string;
-    details?: string;
+    highlights?: string[];
     technologies?: string[];
 }
 
 const experiences: ExperienceData[] = [
     {
         title: t('exp.item1.title'),
-        company: 'RAPOSa',
+        company: 'RAPOSa (CITMAga)',
+        location: t('exp.item1.location'),
         companyUrl: 'https://raposa.usc.es/',
         period: t('exp.item1.period'),
         description: t('exp.item1.desc'),
-        details: t('exp.item1.details'),
-        technologies: ['C++', 'CMake', 'Python', 'GitLab', 'SOCP', 'IPOPT', 'Knitro', 'Mosek', 'Clarabel', 'CESGA']
+        highlights: [
+            t('exp.item1.h1'),
+            t('exp.item1.h2'),
+            t('exp.item1.h3'),
+            t('exp.item1.h4')
+        ],
+        technologies: ['C++', 'Rust', 'Python', 'CMake', 'IPOPT', 'KNITRO', 'Clarabel', 'SOCP / SDP', 'Pyomo', 'CESGA', 'GitLab CI/CD']
+    },
+    {
+        title: t('exp.item2.title'),
+        company: 'Technica Engineering Spain',
+        location: t('exp.item2.location'),
+        companyUrl: 'https://technica-engineering.de/',
+        period: t('exp.item2.period'),
+        description: t('exp.item2.desc'),
+        highlights: [
+            t('exp.item2.h1'),
+            t('exp.item2.h2'),
+            t('exp.item2.h3')
+        ],
+        technologies: ['Python', 'FastAPI', 'FastMCP', 'Nginx', 'SOME/IP', 'TCP/IP', 'TLS', 'GitLab CI/CD']
     }
 ];
 ---
@@ -31,37 +52,45 @@ const experiences: ExperienceData[] = [
     <h1 class="mb-10 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl transition-colors duration-300">
         {t('exp.title')}
     </h1>
-    <div class="ml-3 space-y-8 border-l border-zinc-300 dark:border-zinc-700 transition-colors duration-300">
+    <div class="ml-3 space-y-10 border-l border-zinc-300 dark:border-zinc-700 transition-colors duration-300">
         {experiences.map((exp) => (
             <div class="relative pl-8">
                 <div class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border border-white dark:border-zinc-900 bg-blue-600 dark:bg-blue-500 shadow-sm transition-colors duration-300"></div>
-                <div class="mb-1 flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                    <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 transition-colors duration-300">{exp.title}</h3>
+                <div class="mb-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                    <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 transition-colors duration-300">{exp.title}</h2>
                     <time class="text-sm font-semibold text-zinc-500 dark:text-zinc-400 transition-colors duration-300">{exp.period}</time>
                 </div>
-                {exp.companyUrl ? (
-                    <a href={exp.companyUrl} target="_blank" rel="noopener noreferrer" class="group mb-3 inline-flex items-center text-sm font-bold text-blue-600 dark:text-blue-400 transition-colors duration-300">
-                        <span class="border-b border-transparent group-hover:border-blue-600 dark:group-hover:border-blue-400 transition-colors">{exp.company}</span>
-                        <svg class="ml-1 h-3.5 w-3.5 opacity-70 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                    </a>
-                ) : (
-                    <p class="mb-3 text-sm font-bold text-blue-600 dark:text-blue-400 transition-colors duration-300">{exp.company}</p>
-                )}
+                <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                    {exp.companyUrl ? (
+                        <a href={exp.companyUrl} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center font-bold text-blue-600 dark:text-blue-400 transition-colors duration-300">
+                            <span class="border-b border-transparent group-hover:border-blue-600 dark:group-hover:border-blue-400 transition-colors">{exp.company}</span>
+                            <svg class="ml-1 h-3.5 w-3.5 opacity-70 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    ) : (
+                        <span class="font-bold text-blue-600 dark:text-blue-400 transition-colors duration-300">{exp.company}</span>
+                    )}
+                    <span class="text-zinc-400 dark:text-zinc-600" aria-hidden="true">·</span>
+                    <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400 transition-colors duration-300">{exp.location}</span>
+                </div>
                 <p class="text-base leading-relaxed text-zinc-600 dark:text-zinc-400 transition-colors duration-300">{exp.description}</p>
                 
-                {exp.details && (
+                {exp.highlights && exp.highlights.length > 0 && (
                     <details class="group mt-4">
-                        <summary class="flex cursor-pointer items-center text-sm font-semibold text-zinc-900 dark:text-zinc-300 transition-colors hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none">
+                        <summary class="flex cursor-pointer items-center text-sm font-semibold text-zinc-900 dark:text-zinc-300 transition-colors hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none select-none">
                             <span class="group-open:hidden">{t('exp.ui.view')}</span>
                             <span class="hidden group-open:inline">{t('exp.ui.hide')}</span>
-                            <svg class="ml-1.5 h-4 w-4 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="ml-1.5 h-4 w-4 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </summary>
-                        <div class="mt-3 rounded-md bg-zinc-50 dark:bg-zinc-800 p-4 text-sm text-zinc-600 dark:text-zinc-400 border border-zinc-100 dark:border-zinc-700 shadow-sm transition-colors duration-300">
-                            <p class="leading-relaxed">{exp.details}</p>
+                        <div class="mt-3 rounded-md bg-zinc-50 dark:bg-zinc-800 p-4 sm:p-5 text-sm text-zinc-600 dark:text-zinc-400 border border-zinc-100 dark:border-zinc-700 shadow-sm transition-colors duration-300">
+                            <ul class="list-disc pl-5 space-y-2.5 leading-relaxed">
+                                {exp.highlights.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
                             {exp.technologies && (
                                 <div class="mt-4 flex flex-wrap gap-2">
                                     {exp.technologies.map(tech => (
