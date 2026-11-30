@@ -21,41 +21,63 @@ interface ProjectData {
 
 const projects: ProjectData[] = [
     {
+        title: 'pyomo-conic',
+        category: t('proj.cat.optimization'),
+        description: t('proj.0.desc'),
+        extendedDetails: t('proj.0.details'),
+        technologies: ['Python', 'Pyomo', 'SOCP / SDP', 'CBF', 'AMPL', 'PyPI'],
+        links: [
+            { label: t('proj.ui.repo'), url: 'https://github.com/iago-fernandez/pyomo-conic', kind: 'github' },
+            { label: t('proj.ui.pypi'), url: 'https://pypi.org/project/pyomo-conic/', kind: 'package' }
+        ]
+    },
+    {
         title: 'Async Network Engine',
         category: t('proj.cat.highperf'),
         description: t('proj.1.desc'),
         extendedDetails: t('proj.1.details'),
-        technologies: ['C', 'Linux Kernel', 'epoll', 'Network Protocols'],
+        technologies: ['C', 'Linux', 'epoll', 'POSIX', 'Lock-Free'],
         links: [
             { label: t('proj.ui.repo'), url: 'https://github.com/iago-fernandez/async-network-engine', kind: 'github' }
         ]
     },
     {
-        title: 'Homelab',
-        category: t('proj.cat.iac'),
+        title: t('proj.2.title'),
+        category: t('proj.cat.fullstack'),
         description: t('proj.2.desc'),
         extendedDetails: t('proj.2.details'),
-        technologies: ['Raspberry Pi', 'Docker', 'Wireguard', 'Nginx', 'PostgreSQL'],
+        technologies: ['Rust', 'Axum', 'Tokio', 'SQLx', 'SvelteKit', 'PostgreSQL'],
+        links: [
+            { label: t('proj.ui.backend'), url: 'https://github.com/iago-fernandez/home-library-api', kind: 'github' },
+            { label: t('proj.ui.frontend'), url: 'https://github.com/iago-fernandez/home-library-app', kind: 'github' }
+        ]
+    },
+    {
+        title: t('proj.3.title'),
+        category: t('proj.cat.iac'),
+        description: t('proj.3.desc'),
+        extendedDetails: t('proj.3.details'),
+        technologies: ['Linux', 'Docker', 'WireGuard', 'Nginx', 'GitOps'],
         links: [
             { label: t('proj.ui.repo'), url: 'https://github.com/iago-fernandez/homelab', kind: 'github' }
         ]
     },
     {
-        title: '3D Game of Life',
+        title: "Conway's Game of Life 3D Engine",
         category: t('proj.cat.concurrent'),
-        description: t('proj.3.desc'),
-        extendedDetails: t('proj.3.details'),
-        technologies: ['C++', 'Parallelization', 'Memory Management', 'Algorithms'],
+        description: t('proj.4.desc'),
+        extendedDetails: t('proj.4.details'),
+        technologies: ['C++17', 'OpenGL 3.3', 'RAII', 'Cache Locality'],
         links: [
             { label: t('proj.ui.repo'), url: 'https://github.com/iago-fernandez/3d-game-of-life', kind: 'github' }
         ]
     },
     {
-        title: 'Portfolio',
+        title: 'Portfolio Website',
         category: t('proj.cat.frontend'),
-        description: t('proj.4.desc'),
-        extendedDetails: t('proj.4.details'),
-        technologies: ['Astro', 'Tailwind CSS', 'TypeScript', 'Cloudflare'],
+        description: t('proj.5.desc'),
+        extendedDetails: t('proj.5.details'),
+        technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'Cloudflare'],
         links: [
             { label: t('proj.ui.repo'), url: 'https://github.com/iago-fernandez/portfolio-website', kind: 'github' }
         ]
@@ -63,9 +85,9 @@ const projects: ProjectData[] = [
     {
         title: 'DFA Visualizer',
         category: t('proj.cat.theory'),
-        description: t('proj.5.desc'),
-        extendedDetails: t('proj.5.details'),
-        technologies: ['Python', 'Graphviz', 'Automata Theory', 'Data Structures'],
+        description: t('proj.6.desc'),
+        extendedDetails: t('proj.6.details'),
+        technologies: ['Python', 'Graphviz', 'DFA', 'Algorithms'],
         links: [
             { label: t('proj.ui.repo'), url: 'https://github.com/iago-fernandez/dfa-visualizer', kind: 'github' }
         ]
@@ -113,9 +135,9 @@ const projects: ProjectData[] = [
                     </div>
 
                     <div class="flex flex-col sm:w-[300px] flex-shrink-0 border-t sm:border-t-0 sm:border-l border-zinc-200 dark:border-zinc-700/60 p-6 sm:p-8 bg-zinc-50/50 dark:bg-zinc-800/30 transition-colors duration-300">
-                        <div class="flex flex-wrap gap-2.5 mb-8">
+                        <div class="flex flex-wrap gap-2 mb-8">
                             {project.technologies.map((tech) => (
-                                <span class="rounded-md bg-blue-50/80 dark:bg-blue-900/20 px-3 py-1.5 text-xs font-bold text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-800/30 transition-colors duration-300">
+                                <span class="whitespace-nowrap rounded-md bg-blue-50/80 dark:bg-blue-900/20 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-800/30 transition-colors duration-300">
                                     {tech}
                                 </span>
                             ))}
