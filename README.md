@@ -1,8 +1,8 @@
-# Engineering Portfolio & Technical Documentation Hub
+# Engineering Portfolio and Technical Documentation Hub
 
 **Production Environment:** [iagofernandez.dev](https://iagofernandez.dev)
 
-Source code for a highly optimized, statically generated web architecture. It is designed to showcase system engineering projects, low-level infrastructure implementations, and technical documentation with a strict focus on minimal client-side overhead.
+Source code for a statically generated bilingual portfolio built with Astro, TypeScript, and Tailwind CSS. It presents systems engineering, mathematical optimization, and infrastructure projects with minimal client-side JavaScript and fast edge delivery.
 
 [![Status](https://img.shields.io/badge/status-stable-green?style=flat-square)](https://github.com/iago-fernandez/portfolio-website/releases)
 [![Framework](https://img.shields.io/badge/framework-Astro-ff5a1f?style=flat-square)](https://astro.build/)
@@ -12,45 +12,56 @@ Source code for a highly optimized, statically generated web architecture. It is
 
 ## Core Architecture
 
-Designed with a strict focus on temporal efficiency, spatial optimization, and minimal client-side overhead:
+Designed for low latency, clean semantics, and minimal client-side overhead:
 
-* **Static Site Generation (SSG):** Built with Astro to enforce a Zero-JS architecture by default, ensuring pages are fully pre-rendered into static HTML and CSS during the build phase.
-* **Styling Engine:** Utilizes Tailwind CSS for utility-first styling, guaranteeing a minimal CSS footprint through automated purging of unused classes.
-* **Serverless Backend:** Integrates Cloudflare Workers and Turnstile for secure, edge-computed contact form processing without exposing underlying infrastructure.
-* **Performance:** Eliminates client-side hydration delays, achieving maximum Lighthouse scores and optimal time-to-first-byte (TTFB).
+* **Static Site Generation (SSG):** Built with Astro using flat HTML output (`build.format: 'file'` and `trailingSlash: 'never'`) to avoid trailing-slash redirects and serve pre-rendered pages directly.
+* **Client Navigation and Prefetching:** Uses Astro `ClientRouter` transitions paired with viewport prefetching on header links for near-instant route switches.
+* **Internationalization and SEO:** Supports English (`/`) and Spanish (`/es`) routes with normalized canonical URLs, `hreflang` alternates, and `1200x630` Open Graph metadata.
+* **Styling Engine:** Uses Tailwind CSS v4 with class-based dark mode (`.dark`) and a unified `zinc` palette.
+* **Serverless Contact Flow:** Loads Cloudflare Turnstile on demand only on contact routes and submits messages through a dedicated Cloudflare Worker over HTTPS.
 
 ## Deployment Topology
 
-The portfolio is engineered as a fully serverless application, entirely hosted and distributed via Cloudflare infrastructure to ensure maximum performance, security, and high availability.
+The site runs as a static frontend paired with a serverless contact endpoint on Cloudflare:
 
-* **Edge Distribution & CI/CD:** The static frontend is deployed via Cloudflare Pages. It utilizes an automated CI/CD pipeline integrated directly with this GitHub repository, triggering seamless builds and zero-downtime deployments to [`iagofernandez.dev`](https://iagofernandez.dev) upon every stable release. Assets are globally cached across the edge network, guaranteeing minimal latency, optimal Core Web Vitals, and enterprise-grade DDoS mitigation.
-* **Serverless API:** The contact form functionality is decoupled from the static build and handled by a dedicated Cloudflare Worker. This isolates backend execution to the edge, leveraging Cloudflare Turnstile for secure, bot-protected data routing without the need for traditional server provisioning.
+* **Edge Distribution and CI/CD:** Deployed on Cloudflare Pages with automated builds from this GitHub repository to [`iagofernandez.dev`](https://iagofernandez.dev). Explicit caching rules in `public/_headers` configure immutable caching for `/_astro/*`, 24-hour caching for `/icons/*`, and `stale-while-revalidate` caching for HTML documents.
+* **Serverless API:** Contact form submissions are decoupled from the static site and processed by a Cloudflare Worker protected by Cloudflare Turnstile, keeping personal contact details out of the repository and client bundle.
 
 ## Project Structure
 
-The repository maintains a clean distinction between static assets, modular components, and routing logic:
-
 ```text
 portfolio-website/
-├── public/                 # Static assets
-│   ├── icons/              # Local SVG technology vectors
+├── public/
+│   ├── icons/                      # Curated SVG technology icons
+│   ├── _headers                    # Cloudflare Pages cache rules
 │   ├── apple-touch-icon.png
 │   ├── favicon.svg
-│   └── og-image.png
+│   ├── Iago_Fernandez_CV_EN.pdf    # Public English resume
+│   ├── Iago_Fernandez_CV_ES.pdf    # Public Spanish resume
+│   └── og-image.png                # 1200x630 Open Graph banner
 ├── src/
-│   ├── assets/             # Optimized image assets
-│   │   └── profile.webp
-│   ├── components/         # Reusable UI components (Astro/Tailwind)
+│   ├── assets/
+│   │   └── profile.webp            # Optimized portrait image
+│   ├── components/
 │   │   ├── AboutMe.astro
 │   │   ├── Contact.astro
 │   │   ├── Experience.astro
 │   │   ├── Footer.astro
 │   │   ├── Header.astro
 │   │   ├── Hero.astro
-│   │   └── Projects.astro
-│   ├── layouts/            # Global HTML boilerplate and metadata
-│   │   └── Layout.astro
-│   ├── pages/              # File-based routing scheme
+│   │   ├── HomeDirectory.astro
+│   │   ├── NotFound.astro
+│   │   ├── Projects.astro
+│   │   └── TechCarousel.astro
+│   ├── data/
+│   │   └── site.ts                 # Centralized site URLs and configuration
+│   ├── i18n/
+│   │   ├── ui.ts                   # English and Spanish translations
+│   │   └── utils.ts                # Locale detection and path normalization
+│   ├── layouts/
+│   │   └── Layout.astro            # Base document, SEO, and theme bootstrap
+│   ├── pages/
+│   │   ├── es/                     # Spanish localized routes
 │   │   ├── 404.astro
 │   │   ├── about.astro
 │   │   ├── contact.astro
@@ -58,44 +69,39 @@ portfolio-website/
 │   │   ├── index.astro
 │   │   └── projects.astro
 │   └── styles/
-│       └── global.css      # Global stylesheet
-├── .gitignore              # Version control exclusion rules
-├── astro.config.mjs        # Astro framework and Tailwind integration settings
-├── CONTRIBUTING.md         # Engineering and pull request standards
-├── package.json            # Node.js dependencies and script definitions
-├── tsconfig.json           # TypeScript compiler configuration
-└── README.md               # Project documentation
-````
+│       └── global.css              # Tailwind CSS entry and base styles
+├── astro.config.mjs
+├── CONTRIBUTING.md
+├── LICENSE
+├── package.json
+├── package-lock.json
+├── README.md
+└── tsconfig.json
+```
 
-## Local Development Environment
+## Local Development
 
-To run this architecture locally, ensure you have Node.js installed, then execute the following commands from your terminal.
+Ensure Node.js 22 LTS (or newer) is installed, then run:
 
 ```bash
-# Clone the repository
 git clone https://github.com/iago-fernandez/portfolio-website
-
-# Navigate into the project directory
 cd portfolio-website
-
-# Install dependencies
-npm install
-
-# Initialize the local development server
+npm ci
 npm run dev
 ```
 
-The local development server will be accessible at `http://localhost:4321`.
+The development server runs at `http://localhost:4321`.
 
 | Command | Action |
 | --- | --- |
-| `npm run build` | Compile the production-ready static site into the `./dist/` directory. |
-| `npm run preview` | Serve the compiled `./dist/` directory locally to verify the production build. |
+| `npm run dev` | Start the local Astro development server. |
+| `npm run build` | Compile the production static site into `./dist/`. |
+| `npm run preview` | Serve the compiled `./dist/` directory locally. |
 
 ## Contributing
 
-Contributions must adhere to strict high-performance web engineering standards, focusing on minimal client-side execution and semantic HTML. Please review the [CONTRIBUTING](CONTRIBUTING) file for branching strategies and Conventional Commits guidelines.
+Contributions should follow clean, minimal client-side execution and semantic HTML standards. See [CONTRIBUTING.md](CONTRIBUTING.md) for branching conventions and Conventional Commits guidelines.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
